@@ -1,0 +1,42 @@
+# Everything you may want to change is here. No secrets belong in this file.
+
+# "en" or "tr". Sets the headings, the day and month names and the quotes.
+language = "en"
+
+# Your timezone. It decides which day "today" is.
+# Names: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+timezone = "UTC"
+# The GitHub schedule has its own timezone line, in .github/workflows/daily.yml. Setup sets both.
+
+# Page title. Leave empty for the default of your language.
+# You can use {weekday} {day} {month} {year} {dd} {mm} {yy}
+# Example: "{dd}.{mm}.{yy} Daily notes"
+title = ""
+
+# What is on the page, from top to bottom. Remove a name to leave it out.
+# Two names inside their own [ ] stand side by side.
+# Names: quote, note, todo, money, inspiration, review
+sections = ["quote", ["note", "todo"], "money", "review"]
+
+# To-dos that are on every new page, for example ["Water the plants", "Read 10 pages"]
+todos = []
+
+# Copy unticked to-dos from your last page (up to 7 days back).
+# They are copied. The old page is only read.
+carry_unfinished = true
+
+# A file with one "quote | author" per line. Empty: quotes/<language>.txt
+quotes_file = ""
+
+# Your own lines for the "inspiration" section, one per day in turn.
+inspiration = []
+
+# Adds a number column and carries your last number to each new page.
+# After you turn it on, run "python -m scrumbot setup" once more.
+budget = false
+
+# Only needed when you connect a database you made yourself and its columns
+# have other names. Leave empty to let the bot find them.
+[columns]
+date = ""
+budget = ""
