@@ -1,0 +1,23 @@
+name: Something does not work
+description: Tell us what happened
+body:
+  - type: markdown
+    attributes:
+      value: Do not paste your token, your .env file or private notes.
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you do, and what happened?
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output of "python -m scrumbot doctor"
+      description: Remove column names you want to keep private.
+      render: text
+  - type: input
+    id: system
+    attributes:
+      label: Where does it run?
+      placeholder: Windows 11, Python 3.13, or GitHub Actions
