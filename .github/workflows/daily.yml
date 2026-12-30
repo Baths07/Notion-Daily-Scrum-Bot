@@ -17,6 +17,8 @@ concurrency:
 
 jobs:
   page:
+    # The public original never writes to anyone's Notion. Your copy does.
+    if: github.repository != 'Baths07/Notion-Daily-Scrum-Bot'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
