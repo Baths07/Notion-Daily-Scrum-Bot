@@ -1,0 +1,49 @@
+name: daily page
+
+# "timezone" makes the time below your local time. Without it GitHub uses UTC.
+# "python -m scrumbot setup" fills it in. Minute 17 is on purpose:
+# GitHub is busiest at the start of each hour and may start late.
+on:
+  schedule:
+    - cron: "17 5 * * *"
+      timezone: "UTC"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-page
+
+jobs:
+  page:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Look for secrets
+        id: secrets
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          DATABASE_ID: ${{ secrets.DATABASE_ID }}
+        run: |
+          if [ -z "$NOTION_TOKEN$DATABASE_ID" ]; then
+            echo "No secrets yet, so there is nothing to do. See step 6 in the README."
+          else
+            echo "found=yes" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.secrets.outputs.found
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - if: steps.secrets.outputs.found
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - if: steps.secrets.outputs.found
+        run: pip install -r requirements.txt
+      - if: steps.secrets.outputs.found
+        run: python -m scrumbot run
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          DATABASE_ID: ${{ secrets.DATABASE_ID }}
+          WEEKLY_DATABASE_ID: ${{ secrets.WEEKLY_DATABASE_ID }}
